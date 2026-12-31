@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IROBEYA | A room for your AI art</title><meta name="description" content="IROBEYA（イロベヤ）: a room to hang and share your AI art. Opening soon.">
+<meta property="og:title" content="IROBEYA"><meta property="og:description" content="A room for your AI art. Opening soon."><meta property="og:image" content="https://irobeya.com/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#05070d">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:#05070d;color:#fff;font-family:"Helvetica Neue",Arial,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;overflow:hidden}
+.rooms{position:fixed;inset:0;display:flex;gap:4px}
+.rooms button{all:unset;flex:1 1 0;min-width:0;position:relative;overflow:hidden;cursor:pointer;transition:flex-grow .9s cubic-bezier(.7,0,.15,1)}
+.rooms img{position:absolute;top:0;left:50%;height:100%;width:max(100%,67.2vh);max-width:none;transform:translateX(-50%) scale(1.03);object-fit:cover;filter:brightness(.5) saturate(.8);transition:filter .9s,transform 8s ease-out}
+.rooms button.on{flex-grow:7.5}.rooms button.on img{filter:none;transform:translateX(-50%) scale(1.1)}
+.rooms button:hover img{filter:brightness(.85)}.rooms button.on:hover img{filter:none}
+.rooms button:focus-visible::after{content:"";position:absolute;inset:6px;border:3px solid #fff}
+.veil{position:fixed;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(3,5,12,.92) 0,rgba(3,5,12,.6) 26%,transparent 56%)}
+main{position:fixed;left:0;right:0;bottom:0;padding:0 clamp(22px,4vw,64px) max(clamp(26px,4.4vh,52px),env(safe-area-inset-bottom));pointer-events:none;display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px 48px}
+h1 svg{display:block;width:min(58vw,900px);height:auto}
+p{font-size:clamp(16px,1.35vw,20px);line-height:1.75;font-weight:600}
+.soon{font-weight:400;color:#d3d9e8}
+.ttl{position:fixed;top:max(22px,env(safe-area-inset-top));left:clamp(22px,4vw,64px);font-size:15px;text-shadow:0 1px 10px #000a;pointer-events:none}
+@media(max-width:760px){main{grid-template-columns:1fr}h1 svg{width:100%}.rooms{gap:3px}.rooms button.on{flex-grow:11}.veil{background:linear-gradient(0deg,rgba(3,5,12,.94) 0,rgba(3,5,12,.72) 26%,transparent 52%)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="rooms" id="r"></div><div class="veil"></div><div class="ttl" id="t"></div>
+<main><h1><svg viewBox="0 0 518 100" role="img" aria-label="IROBEYA"><g fill="none" stroke="#fff" stroke-width="17" stroke-miterlimit="8"><path d="M8.5 0V100M42.500 100V8.500H88V54H42.500M62 54L94 112M120.500 8.500h54v83h-54zM205.500 8.500h44v41h9v42h-53zM205.500 49.500h53M342 8.500H290.500V91.500H342M290.500 49.500H335M354 -12L389 52V100M424 -12L389 52M424 112L458.500 8.500H477.500L512 112M442 69H494"/></g></svg></h1>
+<p>A room for your AI art.<br><span class="soon">Opening soon.</span></p></main>
+<script>
+const W=['Whale in the River of Stars','Little House at the Great Tree','Blue Crystal Cave','Clock Tower Above the Clouds','Mushroom Lights by the Stream'];
+r.innerHTML=W.map((w,i)=>`<button aria-label="${w}"><img src="${i+1}.webp" alt=""></button>`).join('');
+const B=[...r.children];let n=0,k;
+function go(i){n=i;B.forEach((b,j)=>{b.classList.toggle('on',j==i);b.setAttribute('aria-pressed',j==i)});t.textContent=W[i]+' (AI-generated)'}
+function auto(){clearInterval(k);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)k=setInterval(()=>go((n+1)%5),6000)}
+B.forEach((b,i)=>b.onclick=()=>{go(i);auto()});go(0);auto();
+</script></body></html>
